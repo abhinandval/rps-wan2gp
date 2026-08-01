@@ -1,5 +1,7 @@
 FROM nvidia/cuda:12.8.1-cudnn-devel-ubuntu22.04
 
+LABEL org.opencontainers.image.source="https://github.com/abhinandval/rps-wan2gp"
+
 ARG WANGP_REF=ed94632a9ec03ee8ede1e7949de5bd62b3adfd04
 
 ENV DEBIAN_FRONTEND=noninteractive \
