@@ -4,6 +4,8 @@ LABEL org.opencontainers.image.source="https://github.com/abhinandval/rps-wan2gp
 
 ARG WANGP_REF=ed94632a9ec03ee8ede1e7949de5bd62b3adfd04
 
+COPY patches/wangp-t2v-only.patch /tmp/
+
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
     WANGP_ROOT=/opt/wan2gp
@@ -19,6 +21,7 @@ RUN python3 -m pip install --no-cache-dir --upgrade pip && \
 
 RUN git clone https://github.com/deepbeepmeep/Wan2GP.git "$WANGP_ROOT" && \
     git -C "$WANGP_ROOT" checkout "$WANGP_REF" && \
+    git -C "$WANGP_ROOT" apply /tmp/wangp-t2v-only.patch && \
     python3 -m pip install --no-cache-dir -r "$WANGP_ROOT/requirements.txt"
 
 WORKDIR /app

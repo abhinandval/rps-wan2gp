@@ -1,0 +1,16 @@
+--- a/wgp.py
++++ b/wgp.py
+@@ -3507,13 +3507,6 @@ def download_models(model_filename = None, model_type= None, file_type = 0, sub
+         return [filename]        
+ 
+ 
+-    if file_type == 0:
+-        process_files_def(**query_core_shared_model_files())
+-        process_files_def(**query_matanyone_download_def(server_config))
+-
+-        global download_shared_done
+-        download_shared_done = True
+-
+     if model_filename is None: return
+ 
+     base_model_type = get_base_model_type(model_type)
