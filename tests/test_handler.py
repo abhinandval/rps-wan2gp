@@ -45,6 +45,26 @@ class EncodeVideoTests(unittest.TestCase):
 
 
 class RunGenerationTests(unittest.TestCase):
+    def test_returns_wangp_error_when_generation_fails(self) -> None:
+        class Result:
+            success = False
+            generated_files: list[str] = []
+            errors = ["model weights unavailable"]
+
+        class Job:
+            def result(self) -> Result:
+                return Result()
+
+        class Session:
+            def get_default_settings(self, model_type: str) -> dict[str, object]:
+                return {"model_type": model_type}
+
+            def submit_task(self, settings: dict[str, object]) -> Job:
+                return Job()
+
+        with self.assertRaisesRegex(RuntimeError, "WanGP failed: model weights unavailable"):
+            run_generation({"prompt": "A paper boat in a puddle"}, Session())
+
     def test_returns_the_generated_video_from_wangp(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             video = Path(directory) / "result.mp4"
