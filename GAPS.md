@@ -1,3 +1,3 @@
 # Gaps
 
-- The first cold worker downloads WanGP assets before generation; measure this before adding storage or baking assets into the image.
+- The first cold worker downloads required T2V assets at runtime. This remains an explicit cold-start cost because no external volume or baked model weights are used.
