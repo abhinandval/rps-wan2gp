@@ -43,7 +43,8 @@ def run_generation(data: object, session: object) -> dict[str, str]:
     )
     result = session.submit_task(settings).result()
     if not result.success or not result.generated_files:
-        raise RuntimeError("WanGP did not produce a video")
+        errors = list(result.errors or [])
+        raise RuntimeError(f"WanGP failed: {errors[0] if errors else 'no output file returned'}")
     return {"video": encode_video(Path(result.generated_files[0]))}
 
 
